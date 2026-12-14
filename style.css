@@ -7,101 +7,318 @@
   --white: #ffffff;
 }
 
-* { box-sizing: border-box; font-family: 'Prompt', sans-serif; }
+* {
+  box-sizing: border-box;
+  font-family: 'Sarabun', sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
 body {
-  margin: 0; padding: 16px; color: var(--navy-dark);
+  margin: 0;
+  padding: 12px 10px 95px; /* เผื่อพื้นที่ด้านล่างกันแถบ Safari iPhone บัง */
+  color: var(--navy-dark);
   background-color: var(--blue-ice);
   background-image: linear-gradient(90deg, rgba(255,255,255,.45) 50%, transparent 50%),
                     linear-gradient(rgba(255,255,255,.45) 50%, transparent 50%);
-  background-size: 36px 36px;
+  background-size: 32px 32px;
+  font-size: 15px;
+  line-height: 1.5;
 }
 
 .browser-window {
-  max-width: 1050px; margin: 0 auto; background: var(--bg-cream);
-  border: 3px solid var(--navy-dark); border-radius: 22px;
-  box-shadow: 6px 6px 0px var(--navy-mid); overflow: hidden;
+  max-width: 1020px;
+  margin: 0 auto;
+  background: var(--bg-cream);
+  border: 2.5px solid var(--navy-dark);
+  border-radius: 20px;
+  box-shadow: 4px 4px 0px var(--navy-mid);
+  overflow: hidden;
 }
 
-/* Tabs */
+/* Tabs - จัดให้พอดี 4 ช่องบน iPhone */
 .browser-tabs {
-  display: flex; gap: 6px; padding: 12px 14px 0;
-  background: var(--blue-soft); border-bottom: 3px solid var(--navy-dark);
-  overflow-x: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 10px 8px 0;
+  background: var(--blue-soft);
+  border-bottom: 2.5px solid var(--navy-dark);
 }
-.tab-btn {
-  padding: 9px 16px; border: 3px solid var(--navy-dark); border-bottom: none;
-  border-radius: 14px 14px 0 0; background: var(--blue-ice); color: var(--navy-dark);
-  font-family: 'Mali', cursive; font-weight: 700; cursor: pointer; white-space: nowrap;
-}
-.tab-btn.active { background: var(--white); transform: translateY(3px); padding-bottom: 12px; }
 
-/* Address Bar */
+.tab-btn {
+  padding: 8px 4px;
+  border: 2.5px solid var(--navy-dark);
+  border-bottom: none;
+  border-radius: 12px 12px 0 0;
+  background: var(--blue-ice);
+  color: var(--navy-dark);
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+
+.tab-btn.active {
+  background: var(--white);
+  transform: translateY(2.5px);
+  padding-bottom: 10px;
+}
+
+/* Address Bar - เรียงบรรทัดเดียวสวยงามบน iPhone 13/15 */
 .address-bar {
-  display: flex; align-items: center; gap: 10px; padding: 10px 14px;
-  background: var(--white); border-bottom: 3px solid var(--navy-dark);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px 10px;
+  background: var(--white);
+  border-bottom: 2.5px solid var(--navy-dark);
 }
+
+.nav-dots {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
 .nav-dots span {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 28px; height: 28px; border: 2px solid var(--navy-dark); border-radius: 50%;
-  margin-right: 4px; font-size: 12px; cursor: pointer; background: var(--blue-ice);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--navy-dark);
+  border-radius: 50%;
+  font-size: 11px;
+  cursor: pointer;
+  background: var(--blue-ice);
 }
+
 .url-box {
-  flex: 1; padding: 5px 14px; border: 2px solid var(--navy-dark);
-  border-radius: 20px; background: var(--bg-cream); font-size: 13px; color: var(--navy-mid);
+  flex: 1;
+  min-width: 0;
+  padding: 4px 10px;
+  border: 2px solid var(--navy-dark);
+  border-radius: 20px;
+  background: var(--bg-cream);
+  font-size: 12.5px;
+  color: var(--navy-mid);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
 }
+
 .sync-badge {
-  font-size: 12px; padding: 4px 10px; border-radius: 12px;
-  background: var(--navy-dark); color: var(--white);
+  flex-shrink: 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 14px;
+  background: var(--navy-dark);
+  color: var(--white);
+  white-space: nowrap;
 }
 
 /* Banner */
 .shop-banner {
-  padding: 20px 24px; background: linear-gradient(135deg, var(--navy-mid), var(--blue-soft));
-  color: var(--white); border-bottom: 3px solid var(--navy-dark);
+  padding: 16px 18px;
+  background: linear-gradient(135deg, var(--navy-mid), var(--blue-soft));
+  color: var(--white);
+  border-bottom: 2.5px solid var(--navy-dark);
 }
-.shop-banner h1 { margin: 0; font-family: 'Mali', cursive; font-size: 24px; }
-.shop-banner p { margin: 4px 0 0; font-size: 14px; opacity: 0.95; }
+
+.shop-banner h1 {
+  margin: 0;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.2px;
+}
+
+.shop-banner p {
+  margin: 3px 0 0;
+  font-size: 13.5px;
+  opacity: 0.95;
+}
 
 /* Content & Cards */
-.content-area { padding: 18px; }
+.content-area { padding: 14px; }
 .tab-panel { display: none; }
 .tab-panel.active { display: block; }
-.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 16px; }
-.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
 
 .card {
-  background: var(--white); border: 2.5px solid var(--navy-dark);
-  border-radius: 16px; padding: 16px; box-shadow: 3px 3px 0 var(--blue-soft);
+  background: var(--white);
+  border: 2px solid var(--navy-dark);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 3px 3px 0 var(--blue-soft);
+  overflow: hidden; /* ป้องกันลูกหลานทะลุกรอบการ์ด */
 }
-.card h3 { margin-top: 0; font-family: 'Mali', cursive; color: var(--navy-mid); font-size: 17px; }
-.stat-card h2 { margin: 6px 0 0; font-size: 26px; color: var(--navy-dark); }
+
+.card h3 {
+  margin: 0 0 10px;
+  font-weight: 700;
+  color: var(--navy-mid);
+  font-size: 16.5px;
+}
+
+.stat-card .label { font-size: 13px; color: var(--navy-mid); font-weight: 600; }
+.stat-card h2 { margin: 4px 0 0; font-size: 24px; font-weight: 700; color: var(--navy-dark); }
 .stat-card.highlight { background: var(--blue-ice); }
 
-/* Forms & Tables */
-.form-stack, .form-grid { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
-.row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-input, select {
-  padding: 8px 12px; border: 2px solid var(--navy-dark); border-radius: 10px;
-  font-size: 14px; width: 100%; background: var(--bg-cream);
+/* Forms & Inputs (แก้ปัญหาช่องวันที่ล้นจอ iOS) */
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
 }
-.btn-primary {
-  padding: 10px; background: var(--navy-dark); color: var(--white);
-  border: 2px solid var(--navy-dark); border-radius: 12px; font-weight: 600; cursor: pointer;
-}
-.btn-primary:hover { background: var(--navy-mid); }
-.btn-mini {
-  padding: 4px 8px; font-size: 12px; border-radius: 8px; cursor: pointer;
-  border: 1.5px solid var(--navy-dark); background: var(--blue-ice);
-}
-.btn-done { background: #16a34a; color: white; border-color: #14532d; }
 
-.table-wrap { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-th, td { padding: 8px; border-bottom: 1.5px solid var(--blue-ice); text-align: left; }
-th { background: var(--bg-cream); color: var(--navy-mid); }
-.calc-box, .summary-box {
-  background: var(--bg-cream); padding: 14px; border-radius: 12px;
-  border: 2px dashed var(--blue-soft); line-height: 1.7;
+.row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
 }
-.alert-list { padding-left: 18px; margin: 0; color: #b91c1c; font-weight: 500; }
+
+.row-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 6px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.input-group small, label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy-mid);
+}
+
+input, select {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 6px 10px;
+  border: 2px solid var(--navy-dark);
+  border-radius: 10px;
+  font-size: 15px; /* 15-16px ป้องกัน iOS Safari ซูมหน้าจออัตโนมัติ */
+  background: var(--bg-cream);
+  color: var(--navy-dark);
+}
+
+input[type="date"] {
+  -webkit-appearance: none;
+  appearance: none;
+  line-height: 24px;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 10px;
+  background: var(--navy-dark);
+  color: var(--white);
+  border: 2px solid var(--navy-dark);
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+  background: var(--navy-mid);
+}
+
+.btn-mini {
+  padding: 4px 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1.5px solid var(--navy-dark);
+  background: var(--blue-ice);
+  color: var(--navy-dark);
+  white-space: nowrap;
+}
+
+.btn-done {
+  background: #16a34a;
+  color: white;
+  border-color: #14532d;
+}
+
+/* Tables - เลื่อนซ้ายขวาได้ไม่บีบตัวอักษรตกบรรทัด */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+table {
+  width: 100%;
+  min-width: 420px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th, td {
+  padding: 8px 6px;
+  border-bottom: 1.5px solid var(--blue-ice);
+  text-align: left;
+  white-space: nowrap;
+}
+
+th {
+  background: var(--bg-cream);
+  color: var(--navy-mid);
+  font-weight: 700;
+}
+
+.calc-box, .summary-box {
+  background: var(--bg-cream);
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 2px dashed var(--blue-soft);
+  font-size: 14.5px;
+  line-height: 1.75;
+}
+
+.alert-list {
+  padding-left: 18px;
+  margin: 0;
+  color: #b91c1c;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* ปรับขยายอัตโนมัติเมื่อเปิดบน iPad หรือจอใหญ่ */
+@media (min-width: 768px) {
+  body { padding: 20px; }
+  .tab-btn { font-size: 15px; padding: 10px 14px; }
+  .shop-banner h1 { font-size: 24px; }
+  .grid-2 { grid-template-columns: 1fr 1fr; }
+  .max-w-md { max-width: 560px; margin: 0 auto; }
+}
