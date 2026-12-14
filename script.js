@@ -1,4 +1,4 @@
-// ⚠️ นำ Web App URL จาก Google Apps Script มาวางแทนที่ข้อความในเครื่องหมายคำพูดด้านล่างนี้
+// ⚠️ นำ Web App URL จาก Google Apps Script ของรินมาวางแทนที่ข้อความในเครื่องหมายคำพูดด้านล่างนี้
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyi8BYNjtnb1-hA4plQc8fxcn3Z78Zs--BVn47Kkud8Lzivx3ra3k2Qmq54ZX4C2n0/exec';
 
 let store = { expenses: [], stock: [], orders: [] };
@@ -27,7 +27,7 @@ async function fetchAllData() {
   }
 }
 
-// ส่งข้อมูลไปบันทึก/อัปเดตใน Google Sheets
+// ส่งข้อมูลไปบันทึก/อัปเดต/ลบใน Google Sheets
 async function postData(payload) {
   const badge = document.getElementById('sync-status');
   badge.textContent = 'กำลังบันทึก...';
@@ -37,6 +37,13 @@ async function postData(payload) {
   });
   await fetchAllData();
 }
+
+// ฟังก์ชันลบรายการ (มีป๊อปอัปถามยืนยันก่อนลบ)
+window.deleteItem = (sheetName, id, label) => {
+  if (confirm(`ต้องการลบรายการ "${label}" ออกจากชีตใช่ไหม?`)) {
+    postData({ sheet: sheetName, action: 'delete', id: id });
+  }
+};
 
 function renderAll() {
   // 1. คำนวณภาพรวม & แบ่งกำไร
@@ -66,33 +73,41 @@ function renderAll() {
     ? lowItems.map(i => `<li>${i.name} เหลือแค่ ${i.qty} ชิ้น (ควรสั่งเพิ่ม!)</li>`).join('')
     : '<li style="color:#16a34a;">วัตถุดิบยังเพียงพอทุกรายการ ✓</li>';
 
-  // 3. ตารางบิลต้นทุน
+  // 3. ตารางบิลต้นทุน (+ ปุ่มลบ)
   document.getElementById('expense-tbody').innerHTML = store.expenses.map(e => `
-    <tr><td>${String(e.date).slice(0,10)}</td><td>${e.item}</td><td>฿${e.amount}</td><td>${e.paidBy}</td></tr>
+    <tr>
+      <td>${String(e.date).slice(0,10)}</td>
+      <td>${e.item}</td>
+      <td>฿${e.amount}</td>
+      <td>${e.paidBy}</td>
+      <td><button class="btn-mini" style="background:#fee2e2; color:#b91c1c; border-color:#b91c1c;" onclick="deleteItem('Expenses', '${e.id}', '${e.item}')">🗑️</button></td>
+    </tr>
   `).join('');
 
-  // 4. ตารางสต๊อก & สินค้าสำเร็จรูป
+  // 4. ตารางสต๊อก & สินค้าสำเร็จรูป (+ ปุ่มลบ)
   document.getElementById('stock-tbody').innerHTML = store.stock.map(s => {
     const actionBtn = s.type === 'สินค้าสำเร็จรูป'
       ? (s.status === 'ส่งแล้ว'
-          ? `<span style="color:#16a34a;">ส่งแล้ว (${s.completedDate})</span>`
+          ? `<span style="color:#16a34a;">ส่งแล้ว (${String(s.completedDate).slice(0,10)})</span>`
           : `<button class="btn-mini" onclick="markStockSent('${s.id}')">ติ๊กส่งลูกค้า</button>`)
       : `<button class="btn-mini" onclick="adjustStock('${s.id}', -1)">-1</button> <button class="btn-mini" onclick="adjustStock('${s.id}', 1)">+1</button>`;
-    return `<tr><td>${s.name}</td><td>${s.type}</td><td><b>${s.qty}</b></td><td>${actionBtn}</td></tr>`;
+    const delBtn = `<button class="btn-mini" style="background:#fee2e2; color:#b91c1c; border-color:#b91c1c; margin-left:4px;" onclick="deleteItem('Stock', '${s.id}', '${s.name}')">🗑️</button>`;
+    return `<tr><td>${s.name}</td><td>${s.type}</td><td><b>${s.qty}</b></td><td>${actionBtn}${delBtn}</td></tr>`;
   }).join('');
 
-  // 5. ตารางออเดอร์ลูกค้า
+  // 5. ตารางออเดอร์ลูกค้า (+ ปุ่มลบ)
   document.getElementById('order-tbody').innerHTML = store.orders.map(o => {
     const net = (Number(o.basePrice) + Number(o.addon)) - Number(o.cost);
     const shipBtn = o.shipStatus === 'จัดส่งแล้ว'
-      ? `<span class="btn-mini btn-done">ส่งแล้ว (${o.shipDate})</span>`
+      ? `<span class="btn-mini btn-done">ส่งแล้ว (${String(o.shipDate).slice(0,10)})</span>`
       : `<button class="btn-mini" onclick="markOrderShipped('${o.id}')">รอจัดส่ง (ติ๊กส่ง)</button>`;
+    const delBtn = `<button class="btn-mini" style="background:#fee2e2; color:#b91c1c; border-color:#b91c1c; margin-left:4px;" onclick="deleteItem('Orders', '${o.id}', 'ออเดอร์ของ ${o.customer}')">🗑️</button>`;
     return `<tr>
       <td><b>${o.customer}</b></td>
       <td>${o.spec}</td>
       <td>฿${Number(o.basePrice)+Number(o.addon)} <small>(กำไร ฿${net})</small></td>
       <td>${String(o.transferDate).slice(0,10)}</td>
-      <td>${shipBtn}</td>
+      <td>${shipBtn}${delBtn}</td>
     </tr>`;
   }).join('');
 }
