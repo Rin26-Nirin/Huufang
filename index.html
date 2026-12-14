@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Braided Earphone Studio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="browser-window">
+    <!-- Top Tabs -->
+    <nav class="browser-tabs">
+      <button class="tab-btn active" data-tab="dashboard">📊 ภาพรวม</button>
+      <button class="tab-btn" data-tab="inventory">🧶 สต๊อก & ต้นทุน</button>
+      <button class="tab-btn" data-tab="pricing">🧮 คำนวณกำไร</button>
+      <button class="tab-btn" data-tab="orders">🎧 ลูกค้า & ออเดอร์</button>
+    </nav>
+
+    <!-- Address Bar -->
+    <div class="address-bar">
+      <div class="nav-dots">
+        <span>◀</span><span>▶</span><span id="refresh-btn" title="ซิงค์ข้อมูลใหม่">↻</span>
+      </div>
+      <div class="url-box">https://our-braided-shop.studio/</div>
+      <div id="sync-status" class="sync-badge">พร้อมใช้งาน</div>
+    </div>
+
+    <!-- Banner -->
+    <header class="shop-banner">
+      <div>
+        <h1>🎧 Braided Earphones Studio</h1>
+        <p>ระบบจัดการร้าน & แบ่งกำไร 2 หุ้นส่วน (ริน & น้อง)</p>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="content-area">
+      <!-- TAB 1: DASHBOARD -->
+      <section id="tab-dashboard" class="tab-panel active">
+        <div class="grid-3">
+          <div class="card stat-card">
+            <span class="label">รายรับรวม (Net Sales)</span>
+            <h2 id="stat-revenue">฿0</h2>
+          </div>
+          <div class="card stat-card">
+            <span class="label">ต้นทุนบิลซื้อของรวม</span>
+            <h2 id="stat-expense">฿0</h2>
+          </div>
+          <div class="card stat-card highlight">
+            <span class="label">กำไรสุทธิหลังหักทุน</span>
+            <h2 id="stat-profit">฿0</h2>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>🤝 สรุปยอดคืนทุน & แบ่งกำไร (50/50)</h3>
+            <div id="partner-summary" class="summary-box">กำลังโหลดข้อมูล...</div>
+          </div>
+          <div class="card">
+            <h3>⚠️ แจ้งเตือนของใกล้หมดสต๊อก</h3>
+            <ul id="low-stock-list" class="alert-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: INVENTORY & EXPENSES -->
+      <section id="tab-inventory" class="tab-panel">
+        <div class="grid-2">
+          <!-- Add Expense -->
+          <div class="card">
+            <h3>💸 บันทึกบิลซื้อของเข้าร้าน</h3>
+            <form id="expense-form" class="form-stack">
+              <input type="text" id="exp-item" placeholder="รายการ (เช่น หูฟัง Type-C 10 เส้น)" required />
+              <div class="row-2">
+                <input type="number" id="exp-amount" placeholder="จำนวนเงิน (บาท)" required />
+                <select id="exp-paidby">
+                  <option value="ริน">รินสำรองจ่าย</option>
+                  <option value="น้อง">น้องสำรองจ่าย</option>
+                </select>
+              </div>
+              <input type="date" id="exp-date" required />
+              <button type="submit" class="btn-primary">+ บันทึกบิลต้นทุน</button>
+            </form>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>วันที่</th><th>รายการ</th><th>บาท</th><th>คนจ่าย</th></tr></thead>
+                <tbody id="expense-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Stock & Ready-made -->
+          <div class="card">
+            <h3>📦 สต๊อกวัตถุดิบ & สินค้าถักเสร็จ</h3>
+            <form id="stock-form" class="form-stack">
+              <div class="row-2">
+                <input type="text" id="stk-name" placeholder="ชื่อรายการ / สีเชือก" required />
+                <select id="stk-type">
+                  <option value="วัตถุดิบ">วัตถุดิบ (หูฟัง/เชือก)</option>
+                  <option value="สินค้าสำเร็จรูป">สินค้าสำเร็จรูป (พร้อมส่ง)</option>
+                </select>
+              </div>
+              <div class="row-3">
+                <input type="number" id="stk-qty" placeholder="จำนวน" required />
+                <input type="number" id="stk-cost" placeholder="ทุน/หน่วย (฿)" required />
+                <input type="number" id="stk-min" placeholder="เตือนเมื่อต่ำกว่า" value="3" />
+              </div>
+              <button type="submit" class="btn-primary">+ เพิ่มรายการสต๊อก</button>
+            </form>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>รายการ</th><th>ประเภท</th><th>คงเหลือ</th><th>สถานะ/จัดการ</th></tr></thead>
+                <tbody id="stock-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: PRICING CALCULATOR -->
+      <section id="tab-pricing" class="tab-panel">
+        <div class="card max-w-md">
+          <h3>🧮 คำนวณต้นทุน & ตั้งราคาขาย (กันเข้าเนื้อ)</h3>
+          <div class="form-stack">
+            <label>ทุนตัวหูฟังเปล่า (บาท)</label>
+            <input type="number" id="calc-earphone" value="45" />
+            <label>ทุนเชือกถัก + จี้/ลูกปัด (บาท)</label>
+            <input type="number" id="calc-cord" value="25" />
+            <label>ค่าซองซิป + การ์ด + เผื่อเศษเชือก (บาท)</label>
+            <input type="number" id="calc-pack" value="15" />
+            <label>ราคาที่จะตั้งขายลูกค้า (บาท)</label>
+            <input type="number" id="calc-sell" value="199" />
+          </div>
+          <div id="calc-result" class="calc-box"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: CUSTOMERS & ORDERS -->
+      <section id="tab-orders" class="tab-panel">
+        <div class="card">
+          <h3>🎧 บันทึกออเดอร์ลูกค้า</h3>
+          <form id="order-form" class="form-grid">
+            <input type="text" id="ord-customer" placeholder="ชื่อลูกค้า / แอคทวิต-ไอจี" required />
+            <input type="text" id="ord-spec" placeholder="รายละเอียด (เช่น Type-C ฟ้า-ขาว + จี้ดาว)" required />
+            <input type="number" id="ord-price" placeholder="ราคาสินค้า (฿)" required />
+            <input type="number" id="ord-addon" placeholder="บวกเพิ่ม (฿)" value="0" />
+            <input type="number" id="ord-cost" placeholder="ต้นทุนเส้นนี้ (฿)" value="85" required />
+            <input type="date" id="ord-transfer" title="วันที่โอนเงิน" required />
+            <button type="submit" class="btn-primary">+ เพิ่มออเดอร์</button>
+          </form>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ลูกค้า</th>
+                  <th>รายละเอียดงาน</th>
+                  <th>ยอดรับสุทธิ (Net)</th>
+                  <th>วันที่โอน</th>
+                  <th>สถานะจัดส่ง</th>
+                </tr>
+              </thead>
+              <tbody id="order-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
